@@ -4,6 +4,8 @@ import type {
   AgentConfig,
   UserProfile,
   FunnelMetrics,
+  Meeting,
+  DocumentRequirement,
 } from "@/types";
 
 // ---------------------------------------------------------------------------
@@ -441,6 +443,197 @@ const _funnelMetrics: FunnelMetrics = {
 };
 
 // ---------------------------------------------------------------------------
+// Meetings
+// ---------------------------------------------------------------------------
+
+const _meetings: Meeting[] = [
+  // Pending — AI scheduled, awaiting user confirmation
+  {
+    id: "meet-001",
+    leadId: "lead-003",
+    leadName: "Ana Lucia Ferreira",
+    leadPhone: "+1 (305) 555-6214",
+    propertyId: "prop-007",
+    propertyAddress: "1643 Brickell Ave, PH-4",
+    date: "2026-04-02",
+    time: "10:00 AM",
+    status: "pending",
+    attendance: null,
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDE",
+    conversationSummary:
+      "International buyer relocating from Brazil. Interested in the Brickell Ave penthouse ($810k). First US property purchase. Needs passport, proof of funds, and US bank pre-approval. Enthusiastic and responsive.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "submitted" },
+      { name: "Bank statements", status: "pending" },
+      { name: "Criminal record certificate", status: "missing" },
+      { name: "Guarantor available", status: "missing" },
+    ],
+  },
+  // Pending — AI scheduled, awaiting user confirmation
+  {
+    id: "meet-007",
+    leadId: "lead-009",
+    leadName: "Emily Chen",
+    leadPhone: "+1 (954) 555-2260",
+    propertyId: "prop-012",
+    propertyAddress: "2600 E Hallandale Beach Blvd, Unit 2109",
+    date: "2026-04-05",
+    time: "2:30 PM",
+    status: "pending",
+    attendance: null,
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDc",
+    conversationSummary:
+      "First-time buyer browsing in the $300–500k range. Interested in the Hallandale Beach 2-bed unit ($430k). Wants to see it before making a decision. AI proposed an in-person visit.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "submitted" },
+      { name: "Bank statements", status: "submitted" },
+      { name: "Criminal record certificate", status: "pending" },
+      { name: "Guarantor available", status: "pending" },
+    ],
+  },
+  // Accepted — user confirmed
+  {
+    id: "meet-008",
+    leadId: "lead-004",
+    leadName: "Michael Thompson",
+    leadPhone: "+1 (954) 555-3378",
+    propertyId: "prop-014",
+    propertyAddress: "8390 NW 53rd St, Unit 204",
+    date: "2026-03-29",
+    time: "11:00 AM",
+    status: "accepted",
+    attendance: null,
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDg",
+    conversationSummary:
+      "First-time buyer looking in the Doral area under $300k. Interested in the 2-bed unit at $265k. Was hesitant but came back to schedule a visit. Wants to start building equity.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "verified" },
+      { name: "Bank statements", status: "submitted" },
+      { name: "Criminal record certificate", status: "submitted" },
+      { name: "Guarantor available", status: "pending" },
+    ],
+  },
+  // Accepted — user confirmed, upcoming visit
+  {
+    id: "meet-009",
+    leadId: "lead-005",
+    leadName: "Valentina Rojas",
+    leadPhone: "+1 (305) 555-7791",
+    propertyId: "prop-001",
+    propertyAddress: "1420 Brickell Bay Dr, Unit 1802",
+    date: "2026-04-01",
+    time: "4:00 PM",
+    status: "accepted",
+    attendance: null,
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDk",
+    conversationSummary:
+      "Interested in waterfront condos in the $400–550k range. After discussing with husband, chose to visit the Brickell Bay unit ($485k). Budget-qualified and motivated.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "verified" },
+      { name: "Bank statements", status: "verified" },
+      { name: "Criminal record certificate", status: "submitted" },
+      { name: "Guarantor available", status: "verified" },
+    ],
+  },
+  // Completed — visit happened
+  {
+    id: "meet-002",
+    leadId: "lead-001",
+    leadName: "Sofia Martinez",
+    leadPhone: "+1 (305) 555-1842",
+    propertyId: "prop-001",
+    propertyAddress: "1420 Brickell Bay Dr, Unit 1802",
+    date: "2026-03-10",
+    time: "2:00 PM",
+    status: "completed",
+    attendance: "attended",
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDI",
+    conversationSummary:
+      "Pre-approved buyer (Chase, up to $500k). Interested in the Brickell Bay 2-bed unit at $485k. Asked about HOA fees. Has all required documents ready. Visit went well — lead is now qualified.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "verified" },
+      { name: "Bank statements", status: "verified" },
+      { name: "Criminal record certificate", status: "verified" },
+      { name: "Guarantor available", status: "verified" },
+    ],
+  },
+  // Completed — visit happened
+  {
+    id: "meet-004",
+    leadId: "lead-002",
+    leadName: "James O'Brien",
+    leadPhone: "+1 (786) 555-9037",
+    propertyId: "prop-009",
+    propertyAddress: "6901 Collins Ave, Unit 1501",
+    date: "2026-03-15",
+    time: "11:00 AM",
+    status: "completed",
+    attendance: "attended",
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDQ",
+    conversationSummary:
+      "Relocating from New York. Looking for 4-bed in Miami Beach. Interested in the Collins Ave unit ($925k). Has all documents. In-person visit completed successfully — very positive impression, now qualified.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "verified" },
+      { name: "Bank statements", status: "verified" },
+      { name: "Criminal record certificate", status: "verified" },
+      { name: "Guarantor available", status: "verified" },
+    ],
+  },
+  // No-show
+  {
+    id: "meet-003",
+    leadId: "lead-007",
+    leadName: "Patricia Nguyen",
+    leadPhone: "+1 (305) 555-4489",
+    propertyId: "prop-011",
+    propertyAddress: "19900 E Country Club Dr, Unit 1208",
+    date: "2026-03-18",
+    time: "3:00 PM",
+    status: "no_show",
+    attendance: "no_show",
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDM",
+    conversationSummary:
+      "Interested in the Aventura 3-bed unit ($760k). Visit was confirmed but lead did not show up. Follow-up message sent offering to reschedule. No response yet.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "submitted" },
+      { name: "Bank statements", status: "pending" },
+      { name: "Criminal record certificate", status: "missing" },
+      { name: "Guarantor available", status: "pending" },
+    ],
+  },
+  // Cancelled
+  {
+    id: "meet-006",
+    leadId: "lead-006",
+    leadName: "Derek Walsh",
+    leadPhone: "+1 (786) 555-0423",
+    propertyId: "prop-002",
+    propertyAddress: "4731 Pine Tree Dr",
+    date: "2026-03-20",
+    time: "1:00 PM",
+    status: "cancelled",
+    attendance: null,
+    calendarLink: "https://calendar.google.com/calendar/event?eid=bWVldC0wMDY",
+    conversationSummary:
+      "Wanted to see the Pine Tree Dr property ($1.25M) but refused to provide required documentation. Visit was cancelled after lead declined to submit proof of funds or pre-approval.",
+    source: "Visit scheduled by AI Agent",
+    documents: [
+      { name: "Identity document", status: "missing" },
+      { name: "Bank statements", status: "missing" },
+      { name: "Criminal record certificate", status: "missing" },
+      { name: "Guarantor available", status: "missing" },
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
 // Exported getters — return mutable copies so app state can be modified
 // ---------------------------------------------------------------------------
 
@@ -467,12 +660,17 @@ export function getFunnelMetrics(): FunnelMetrics {
   return { ..._funnelMetrics };
 }
 
+export function getMeetings(): Meeting[] {
+  return _meetings.map((m) => ({ ...m }));
+}
+
 // Also export the raw arrays for convenience when read-only access is fine
 export const properties = _properties;
 export const leads = _leads;
 export const agentConfig = _agentConfig;
 export const userProfile = _userProfile;
 export const funnelMetrics = _funnelMetrics;
+export const meetings = _meetings;
 
 // Aliases used by the store for initial state
 export const initialProperties = getProperties();
@@ -480,3 +678,4 @@ export const initialLeads = getLeads();
 export const initialAgentConfig = getAgentConfig();
 export const initialUserProfile = getUserProfile();
 export const initialFunnelMetrics = getFunnelMetrics();
+export const initialMeetings = getMeetings();

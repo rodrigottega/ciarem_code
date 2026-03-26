@@ -57,6 +57,28 @@ export interface UserProfile {
   cardLast4?: string;
 }
 
+export interface DocumentRequirement {
+  name: string;
+  status: "pending" | "submitted" | "verified" | "missing";
+}
+
+export interface Meeting {
+  id: string;
+  leadId: string;
+  leadName: string;
+  leadPhone: string;
+  propertyId: string;
+  propertyAddress: string;
+  date: string;
+  time: string;
+  status: "pending" | "accepted" | "completed" | "cancelled" | "no_show";
+  attendance?: "attended" | "no_show" | null;
+  calendarLink: string;
+  conversationSummary: string;
+  source: string;
+  documents: DocumentRequirement[];
+}
+
 export interface FunnelMetrics {
   visits: number;
   conversationsStarted: number;

@@ -1,13 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback } from "react";
-import type { Property, Lead, AgentConfig, UserProfile, FunnelMetrics } from "@/types";
+import type { Property, Lead, AgentConfig, UserProfile, FunnelMetrics, Meeting } from "@/types";
 import {
   initialProperties,
   initialLeads,
   initialAgentConfig,
   initialUserProfile,
   initialFunnelMetrics,
+  initialMeetings,
 } from "@/lib/mock-data";
 
 type AppScreen =
@@ -16,6 +17,7 @@ type AppScreen =
   | "onboarding-success"
   | "dashboard"
   | "mini-page"
+  | "meetings"
   | "contacts"
   | "properties"
   | "settings";
@@ -34,6 +36,8 @@ interface AppState {
   userProfile: UserProfile;
   setUserProfile: React.Dispatch<React.SetStateAction<UserProfile>>;
   funnelMetrics: FunnelMetrics;
+  meetings: Meeting[];
+  setMeetings: React.Dispatch<React.SetStateAction<Meeting[]>>;
   isOnboarded: boolean;
   setIsOnboarded: (v: boolean) => void;
 }
@@ -48,6 +52,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [agentConfig, setAgentConfig] = useState<AgentConfig>(initialAgentConfig);
   const [userProfile, setUserProfile] = useState<UserProfile>(initialUserProfile);
   const [funnelMetrics] = useState<FunnelMetrics>(initialFunnelMetrics);
+  const [meetings, setMeetings] = useState<Meeting[]>(initialMeetings);
   const [isOnboarded, setIsOnboarded] = useState(false);
 
   return (
@@ -66,6 +71,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         userProfile,
         setUserProfile,
         funnelMetrics,
+        meetings,
+        setMeetings,
         isOnboarded,
         setIsOnboarded,
       }}

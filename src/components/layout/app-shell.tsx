@@ -3,6 +3,7 @@
 import {
   LayoutDashboard,
   Smartphone,
+  CalendarDays,
   Users,
   Building2,
   Settings,
@@ -11,6 +12,7 @@ import { useApp } from "@/lib/store";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DashboardScreen } from "@/components/dashboard/dashboard-screen";
 import { MiniPageSection } from "@/components/mini-page/mini-page-section";
+import { MeetingsSection } from "@/components/meetings/meetings-section";
 import { ContactsSection } from "@/components/contacts/contacts-section";
 import { PropertiesSection } from "@/components/properties/properties-section";
 import { SettingsSection } from "@/components/settings/settings-section";
@@ -18,6 +20,7 @@ import { SettingsSection } from "@/components/settings/settings-section";
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", screen: "dashboard" as const },
   { icon: Smartphone, label: "Mini-Page", screen: "mini-page" as const },
+  { icon: CalendarDays, label: "Meetings", screen: "meetings" as const },
   { icon: Users, label: "Contacts", screen: "contacts" as const },
   { icon: Building2, label: "Properties", screen: "properties" as const },
   { icon: Settings, label: "Settings", screen: "settings" as const },
@@ -74,6 +77,7 @@ export function AppShell() {
       <main className="ml-64 p-8 min-h-screen bg-background flex-1">
         {screen === "dashboard" && <DashboardScreen />}
         {screen === "mini-page" && <MiniPageSection />}
+        {screen === "meetings" && <MeetingsSection />}
         {screen === "contacts" && <ContactsSection />}
         {screen === "properties" && <PropertiesSection />}
         {screen === "settings" && <SettingsSection />}
